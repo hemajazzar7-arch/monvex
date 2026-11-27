@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monvex - اطلب الآن</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #111;
+  color: white;
+}
+
+header {
+  background: #1b1b1b;
+  padding: 22px;
+  text-align: center;
+  border-bottom: 2px solid #ff9d00;
+}
+
+header h1 {
+  color: #ff9d00;
+  font-size: 28px;
+}
+
+header p {
+  color: #ccc;
+  margin-top: 6px;
+}
+
+.hero {
+  padding: 40px 20px;
+  text-align: center;
+  background: linear-gradient(135deg, #292929, #111);
+}
+
+.hero h2 {
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  color: #ccc;
+  line-height: 1.7;
+}
+
+.hero button {
+  background: #ff9d00;
+  border: none;
+  padding: 12px 24px;
+  margin-top: 18px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+section {
+  padding: 22px 16px;
+}
+
+section h2 {
+  color: #ff9d00;
+  margin-bottom: 18px;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.card {
+  background: #202020;
+  border-radius: 12px;
+  overflow: hidden;
+  padding-bottom: 14px;
+  text-align: center;
+  border: 1px solid #2c2c2c;
+}
+
+.item-icon {
+  height: 105px;
+  background: #2c2c2c;
+  display: grid;
+  place-items: center;
+  font-size: 54px;
+}
+
+.card h3 {
+  margin: 10px 5px 6px;
+  font-size: 16px;
+}
+
+.card p {
+  color: #ffbd52;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+.size-select {
+  width: 85%;
+  padding: 6px 8px;
+  margin-bottom: 10px;
+  border-radius: 6px;
+  border: 1px solid #444;
+  background: #181818;
+  color: white;
+  font-size: 14px;
+}
+
+.card button {
+  background: #ff9d00;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.cart {
+  background: #202020;
+  padding: 18px;
+  border-radius: 12px;
+  line-height: 1.9;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #2a2a2a;
+  padding: 8px 12px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  gap: 8px;
+}
+
+.remove-btn {
+  background: #ff4444;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.customer-info {
+  margin-top: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.customer-info input,
+.customer-info textarea {
+  width: 100%;
+  padding: 11px;
+  border-radius: 8px;
+  border: 1px solid #444;
+  background: #181818;
+  color: white;
+  font-size: 15px;
+}
+
+.send-btn {
+  background: #25D366;
+  color: #111;
+  border: none;
+  padding: 13px;
+  width: 100%;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  margin-top: 14px;
+  cursor: pointer;
+}
+
+footer {
+  text-align: center;
+  padding: 22px;
+  color: #aaa;
+  background: #1b1b1b;
+  margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>👕 Monvex</h1>
+  <p>إطلالات كاجوال ورياضية وكلاسيكية بأسلوب عصري</p>
+</header>
+
+<div class="hero">
+  <h2>اختر قطعتك المفضلة وحدد مقاسك بسهولة</h2>
+  <p>أضف القطع إلى السلة وأرسل طلبك مباشرة عبر واتساب</p>
+  <button onclick="document.getElementById('products').scrollIntoView({behavior: 'smooth'})">
+    تصفح التشكيلة
+  </button>
+</div>
+
+<section id="products">
+  <h2>🧥 تشكيلة الملابس</h2>
+
+  <div class="products">
+    <div class="card">
+      <div class="item-icon">🧥</div>
+      <h3>هودي كاجوال أسود</h3>
+      <p>65 شيكل</p>
+      <select class="size-select" id="size-1">
+        <option value="M">المقاس: M</option>
+        <option value="L">المقاس: L</option>
+        <option value="XL">المقاس: XL</option>
+      </select>
+      <button onclick="add('هودي كاجوال أسود', 65, 'size-1')">أضف للسلة</button>
+    </div>
+
+    <div class="card">
+      <div class="item-icon">👕</div>
+      <h3>تيشيرت قطن أوفرسايز</h3>
+      <p>35 شيكل</p>
+      <select class="size-select" id="size-2">
+        <option value="M">المقاس: M</option>
+        <option value="L">المقاس: L</option>
+        <option value="XL">المقاس: XL</option>
+      </select>
+      <button onclick="add('تيشيرت قطن أوفرسايز', 35, 'size-2')">أضف للسلة</button>
+    </div>
+
+    <div class="card">
+      <div class="item-icon">👖</div>
+      <h3>بنطال جينز مستقيم</h3>
+      <p>75 شيكل</p>
+      <select class="size-select" id="size-3">
+        <option value="30">مقاس: 30</option>
+        <option value="32">مقاس: 32</option>
+        <option value="34">مقاس: 34</option>
+      </select>
+      <button onclick="add('بنطال جينز مستقيم', 75, 'size-3')">أضف للسلة</button>
+    </div>
+
+    <div class="card">
+      <div class="item-icon">🏃‍♂️</div>
+      <h3>طقم رياضي متكامل</h3>
+      <p>95 شيكل</p>
+      <select class="size-select" id="size-4">
+        <option value="M">المقاس: M</option>
+        <option value="L">المقاس: L</option>
+        <option value="XL">المقاس: XL</option>
+      </select>
+      <button onclick="add('طقم رياضي متكامل', 95, 'size-4')">أضف للسلة</button>
+    </div>
+
+    <div class="card">
+      <div class="item-icon">👔</div>
+      <h3>قميص كلاسيك رسمي</h3>
+      <p>60 شيكل</p>
+      <select class="size-select" id="size-5">
+        <option value="M">المقاس: M</option>
+        <option value="L">المقاس: L</option>
+        <option value="XL">المقاس: XL</option>
+      </select>
+      <button onclick="add('قميص كلاسيك رسمي', 60, 'size-5')">أضف للسلة</button>
+    </div>
+
+    <div class="card">
+      <div class="item-icon">🧥</div>
+      <h3>جاكيت شتوي خفيف</h3>
+      <p>85 شيكل</p>
+      <select class="size-select" id="size-6">
+        <option value="M">المقاس: M</option>
+        <option value="L">المقاس: L</option>
+        <option value="XL">المقاس: XL</option>
+      </select>
+      <button onclick="add('جاكيت شتوي خفيف', 85, 'size-6')">أضف للسلة</button>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>🛒 سلة الطلبات والتوصيل</h2>
+
+  <div class="cart">
+    <div id="items">السلة فارغة حالياً</div>
+    <h3 style="margin-top: 10px;">المجموع: <span id="total">0</span> شيكل</h3>
+
+    <div class="customer-info">
+      <input type="text" id="custName" placeholder="اسمك الكريم (مطلوب)">
+      <input type="text" id="custAddress" placeholder="العنوان / المنطقة (مطلوب)">
+      <textarea id="custNotes" rows="2" placeholder="ملاحظات إضافية (مثل اللون المطلوب أو وقت التوصيل)"></textarea>
+    </div>
+
+    <button class="send-btn" onclick="order()">
+      إرسال الطلب عبر واتساب 📲
+    </button>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Monvex</p>
+</footer>
+
+<script>
+let cart = [];
+
+function add(name, price, sizeId) {
+  let size = document.getElementById(sizeId).value;
+  cart.push({ name, price, size });
+  showCart();
+}
+
+function removeItem(index) {
+  cart.splice(index, 1);
+  showCart();
+}
+
+function showCart() {
+  let items = document.getElementById("items");
+  let total = 0;
+  items.innerHTML = "";
+
+  if (cart.length === 0) {
+    items.textContent = "السلة فارغة حالياً";
+    document.getElementById("total").textContent = 0;
+    return;
+  }
+
+  cart.forEach((item, index) => {
+    total += item.price;
+    items.innerHTML += `
+      <div class="cart-item">
+        <span>${item.name} (مقاس: ${item.size}) - ${item.price} شيكل</span>
+        <button class="remove-btn" onclick="removeItem(${index})">حذف</button>
+      </div>
+    `;
+  });
+
+  document.getElementById("total").textContent = total;
+}
+
+function order() {
+  if (cart.length === 0) {
+    alert("أضف قطعة للسلة أولاً");
+    return;
+  }
+
+  let name = document.getElementById("custName").value.trim();
+  let address = document.getElementById("custAddress").value.trim();
+  let notes = document.getElementById("custNotes").value.trim();
+
+  if (!name || !address) {
+    alert("يرجى كتابة الاسم والعنوان لإتمام الطلب");
+    return;
+  }
+
+  let phone = "972598563206";
+  let
+  
